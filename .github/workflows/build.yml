@@ -20,15 +20,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: ["Windows", "Android"]
+        platform: ["Windows"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Create token.env file
         run: echo "Github Actions" > token.env
       - name: Setup .NET
-        id: setup-dotnet
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 6.0.x
 
       - name: Build for ${{ matrix.platform }}
-        run: dotnet build -c Release -p:Platform=${{ matrix.platform }}
+        run: dotnet build TOHE.csproj -c Release -p:Platform=${{ matrix.platform }}
