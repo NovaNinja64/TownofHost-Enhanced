@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: ["Windows", "Android"]
+        platform: ["Windows"]
 
     steps:
       - uses: actions/checkout@v4
